@@ -1,0 +1,99 @@
+/* ================= 动态极光呼吸背景 + 漂浮多语种文字（v0.5.1-ux-polish） ================= */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* 双层柔和极光光晕（模拟现代 AI 输入界面的呼吸流动背景感） */
+.ambient-bg::before,
+.ambient-bg::after {
+  content: "";
+  position: absolute;
+  width: 62vmax;
+  height: 62vmax;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.24;
+  will-change: transform;
+}
+
+.ambient-bg::before {
+  top: -18vmax;
+  left: -12vmax;
+  background: radial-gradient(circle, #5c7cfa 0%, #9775fa 45%, transparent 72%);
+  animation: auroraOrbitA 14s ease-in-out infinite alternate;
+}
+
+.ambient-bg::after {
+  bottom: -20vmax;
+  right: -14vmax;
+  background: radial-gradient(circle, #38d9a9 0%, #4dabf7 48%, transparent 72%);
+  animation: auroraOrbitB 17s ease-in-out infinite alternate;
+}
+
+@keyframes auroraOrbitA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18vw, 12vh, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(8vw, 24vh, 0) scale(0.95);
+  }
+}
+
+@keyframes auroraOrbitB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-16vw, -14vh, 0) scale(1.14);
+  }
+  100% {
+    transform: translate3d(-6vw, -22vh, 0) scale(0.94);
+  }
+}
+
+/* 清晰可见的半透明多语种漂浮文字 */
+.ambient-word {
+  position: absolute;
+  color: #364fc7;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: floatDrift 11s ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes floatDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 42px, 0) scale(0.92);
+  }
+  20% {
+    opacity: 0.13;
+  }
+  75% {
+    opacity: 0.13;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--dx, 24px) * 1.8), -88px, 0) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-bg::before,
+  .ambient-bg::after,
+  .ambient-word {
+    animation: none;
+  }
+  .ambient-word {
+    opacity: 0.08;
+  }
+}

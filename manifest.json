@@ -1,0 +1,19 @@
+{
+  "name": "BabelPill · 巴别胶囊",
+  "short_name": "BabelPill",
+  "description": "轻量级本地优先跨语言词汇与短语胶囊工具",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f9",
+  "theme_color": "#3b5bdb",
+  "icons": [
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

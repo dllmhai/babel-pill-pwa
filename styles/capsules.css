@@ -1,0 +1,171 @@
+/* ================= 方案 A：伪不规则“引力层”胶囊区 ================= */
+.capsule-zone {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  gap: 10px 12px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 12px 6px;
+}
+
+.capsule-zone::-webkit-scrollbar {
+  display: none;
+}
+
+/* 上方胶囊区：反向换行，相关性最高（排在前面）的胶囊紧贴搜索框顶部 */
+.capsules-upper {
+  flex-wrap: wrap-reverse;
+  align-content: flex-start;
+  padding-bottom: 16px;
+}
+
+/* 下方胶囊区：正向换行，相关性最高的紧贴搜索框底部 */
+.capsules-lower {
+  flex-wrap: wrap;
+  align-content: flex-start;
+  padding-top: 16px;
+}
+
+/* 手机虚拟键盘弹起时，隐藏下方区，全部胶囊上移至上方区 */
+.app-stage.keyboard-open .capsules-lower {
+  display: none;
+}
+
+/* ================= 单个词条胶囊 ================= */
+.word-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 6px 15px;
+  border-radius: 999px;
+  font-size: 0.96rem;
+  line-height: 1.3;
+  cursor: pointer;
+  user-select: none;
+  /* 未选中 / 取消选中态：胶囊线框 + 文字 */
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1.5px solid var(--accent);
+  color: #2b3a67;
+  box-shadow: 0 3px 10px rgba(59, 91, 219, 0.06);
+  /* 伪不规则偏移与引力缩放 */
+  transform: translateY(var(--nudge-y, 0px)) scale(var(--rel-scale, 1));
+  opacity: var(--rel-opacity, 1);
+  transition: background-color 0.18s ease, color 0.18s ease,
+    border-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.18s ease;
+  animation: capsulePop 0.26s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--pop-delay, 0ms);
+}
+
+.word-capsule:hover {
+  box-shadow: 0 6px 16px rgba(59, 91, 219, 0.16);
+  transform: translateY(calc(var(--nudge-y, 0px) - 2px))
+    scale(calc(var(--rel-scale, 1) * 1.03));
+}
+
+.word-capsule:active {
+  transform: translateY(var(--nudge-y, 0px)) scale(0.96);
+}
+
+/* 已选中态：实心底色填充 + 白色文字 */
+.word-capsule.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  opacity: 1;
+  box-shadow: 0 6px 18px rgba(59, 91, 219, 0.32);
+}
+
+/* 精确 Hook 命中专属视觉 */
+.word-capsule.exact-hook {
+  border-color: var(--accent-hook);
+  color: #9c4a00;
+  background: rgba(255, 249, 235, 0.88);
+  box-shadow: 0 4px 14px rgba(230, 119, 0, 0.16);
+}
+
+.word-capsule.exact-hook.selected {
+  background: var(--accent-hook);
+  border-color: var(--accent-hook);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(230, 119, 0, 0.35);
+}
+
+/* 语言短标签与 Hook 闪电角标 */
+.word-capsule .lang-dot {
+  font-size: 0.68rem;
+  opacity: 0.68;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: rgba(59, 91, 219, 0.09);
+}
+
+.word-capsule.exact-hook .lang-dot {
+  background: rgba(230, 119, 0, 0.14);
+}
+
+.word-capsule.selected .lang-dot {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  opacity: 0.95;
+}
+
+.word-capsule .hook-badge {
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+/* 胶囊末尾独立朗读图标（无文字、不干扰胶囊主点击复制） */
+.capsule-speak-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 2px 4px;
+  margin-left: 1px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.68;
+  transition: opacity 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+}
+
+.capsule-speak-btn:hover {
+  opacity: 1;
+  transform: scale(1.16);
+  background: rgba(59, 91, 219, 0.12);
+}
+
+.word-capsule.selected .capsule-speak-btn {
+  opacity: 0.9;
+}
+
+.word-capsule.selected .capsule-speak-btn:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.empty-hint {
+  font-size: 0.85rem;
+  color: #6c757d;
+  opacity: 0.78;
+  padding: 4px 10px;
+}
+
+@keyframes capsulePop {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--nudge-y, 0px) + 10px)) scale(0.84);
+  }
+  to {
+    opacity: var(--rel-opacity, 1);
+    transform: translateY(var(--nudge-y, 0px)) scale(var(--rel-scale, 1));
+  }
+}

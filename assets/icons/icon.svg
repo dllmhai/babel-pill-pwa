@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4c6ef5" />
+      <stop offset="100%" stop-color="#364fc7" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="url(#bpGrad)" />
+  <!-- 胶囊轮廓 -->
+  <rect x="86" y="166" width="340" height="180" rx="90" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-width="18" />
+  <line x1="256" y1="166" x2="256" y2="346" stroke="#ffffff" stroke-width="14" stroke-opacity="0.7" />
+  <!-- 跨语言符号 -->
+  <text x="172" y="282" text-anchor="middle" fill="#ffffff" font-size="88" font-weight="700" font-family="sans-serif">あ</text>
+  <text x="340" y="282" text-anchor="middle" fill="#ffd43b" font-size="84" font-weight="700" font-family="sans-serif">A</text>
+</svg>
